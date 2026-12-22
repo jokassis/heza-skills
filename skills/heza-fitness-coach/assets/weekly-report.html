@@ -18,25 +18,34 @@
   .tile b { display:block; font-size:24px; letter-spacing:-0.02em; font-variant-numeric:tabular-nums; }
   .tile span { color:var(--text-2); font-size:13px; }
   .tile small { display:block; color:var(--muted); font-size:12px; margin-top:2px; }
-  .chart { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; align-items:end; height:150px; position:relative; }
+  .chart { --room:22px; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px; align-items:end; height:150px; position:relative; }
   .col { display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%; gap:4px; min-width:0; }
-  .bar { width:100%; max-width:44px; border-radius:8px 8px 3px 3px; background:var(--accent); min-height:3px; }
+  .bar { flex:none; width:100%; max-width:44px; border-radius:8px 8px 3px 3px; background:var(--accent); min-height:3px; }
   .bar.none { background:var(--surface-2); border:1px dashed var(--line); height:3px; }
-  .val { font-size:11px; color:var(--text-2); font-variant-numeric:tabular-nums; white-space:nowrap; }
-  .target { position:absolute; left:0; right:0; border-top:1px dashed var(--muted); }
-  .target span { position:absolute; right:0; top:-17px; font-size:11px; color:var(--muted); background:var(--surface); padding-left:6px; }
-  .days { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; margin-top:8px; text-align:center; color:var(--muted); font-size:12px; }
+  .val { flex:none; position:relative; z-index:1; font-size:11px; line-height:16px; color:var(--text-2); background:var(--surface); padding:0 2px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .target { position:absolute; left:0; right:0; border-top:1px dashed var(--text-2); }
+  .aim { float:right; font-weight:400; text-transform:none; letter-spacing:0; }
+  .aim::before { content:""; display:inline-block; width:16px; border-top:1px dashed var(--text-2); vertical-align:middle; margin-right:6px; }
+  .days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px; margin-top:8px; text-align:center; color:var(--muted); font-size:12px; }
   .days .p { color:var(--text-2); font-variant-numeric:tabular-nums; }
-  .week { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+  .week { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px; }
   .day { background:var(--surface-2); border-radius:14px; padding:10px 6px; text-align:center; min-height:74px; }
   .day .d { color:var(--muted); font-size:12px; margin-bottom:6px; }
-  .pill { display:block; font-size:11px; line-height:1.25; border-radius:8px; padding:3px 4px; margin-top:4px; overflow:hidden; text-overflow:ellipsis; }
+  .pill { display:block; font-size:11px; line-height:1.25; border-radius:8px; padding:3px 4px; margin-top:4px; overflow-wrap:anywhere; }
   .pill.lift { background:var(--accent); color:var(--accent-ink); }
   .pill.run { background:var(--run); color:#06181c; }
   .pill.other { background:#3a3a46; color:var(--text); }
   .pill.missed { background:transparent; color:var(--muted); border:1px dashed var(--line); text-decoration:line-through; }
   .rest { color:var(--muted); font-size:11px; }
-  .sleep .bar { background:var(--sleep); }
+  .sleep .bar:not(.none) { background:var(--sleep); }
+  /* On a phone seven columns are too narrow for a session's name: one line per day. */
+  @media (max-width:560px) {
+    .week { grid-template-columns:1fr; gap:6px; }
+    .day { display:flex; flex-wrap:wrap; align-items:center; gap:6px; min-height:0; padding:8px 12px; text-align:left; }
+    .day .d { min-width:38px; margin:0; }
+    .pill { font-size:13px; margin:0; padding:3px 9px; }
+    .rest { font-size:13px; }
+  }
   .legend { color:var(--muted); font-size:12px; margin-top:12px; }
   ul { margin:0; padding-left:18px; } li + li { margin-top:6px; }
   .one { border-color:var(--accent); }
@@ -65,6 +74,8 @@
    - Seven days, Monday to Sunday. Use null for anything not logged or unknown.
      Never write 0 for "not logged".
    - An area they switched off in Heza: set its entry in "show" to false.
+   - LABELS.lang is their language code ("fr", "pt-BR"): it writes 2,300 or
+     2 300 the way they do.
    - Weights and distances in their units. Text in their language, plain text
      only (no HTML).
    --------------------------------------------------------------------------- */
@@ -88,7 +99,7 @@ const WEEK = {
   missing: "Wednesday has no food logged."
 };
 const LABELS = {
-  title: "My week", sessions: "sessions done", of: "of", kcal: "kcal a day", protein: "g protein a day",
+  lang: "en", title: "My week", sessions: "sessions done", of: "of", kcal: "kcal a day", protein: "g protein a day",
   daysLogged: "days logged", weight: "weight", target: "target", food: "Food", training: "Training", sleep: "Sleep",
   wentWell: "Went well", change: "One thing to change", missing: "Missing", rest: "rest", hours: "h",
   foodLegend: "Bars: calories. Numbers under the days: protein in grams.",
@@ -99,8 +110,10 @@ const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const num = (v) => typeof v === "number" && isFinite(v);
 const avg = (a) => a.length ? a.reduce((s, v) => s + v, 0) / a.length : null;
-const fmt = (v, d = 0) => v.toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d });
 const show = WEEK.show || {}, days = WEEK.days || [], L = LABELS;
+const lang = (() => { try { return Intl.getCanonicalLocales(L.lang)[0]; } catch { return undefined; } })();
+const fmt = (v, d = 0) => v.toLocaleString(lang, { maximumFractionDigits: d, minimumFractionDigits: d });
+if (lang) document.documentElement.lang = lang;
 
 $("title").textContent = WEEK.name ? `${L.title}, ${WEEK.name}` : L.title;
 $("dates").textContent = [WEEK.from, WEEK.to].filter(Boolean).join(" \u2192 ");
@@ -123,18 +136,19 @@ if (show.weight !== false && WEEK.weight && num(WEEK.weight.start) && num(WEEK.w
 
 function bars(host, labels, values, target, suffix, under) {
   const logged = values.filter(num);
-  const max = Math.max(...logged, num(target) ? target : 0) * 1.12 || 1;
+  const max = Math.max(...logged, num(target) ? target : 0) || 1;
+  const height = (v) => `calc((100% - var(--room)) * ${v / max})`;
   values.forEach((v) => {
     const c = el("div", "col");
-    if (num(v)) { c.append(el("span", "val", fmt(v, suffix ? 1 : 0) + (suffix || ""))); const b = el("div", "bar"); b.style.height = `${Math.max(2, (v / max) * 100)}%`; c.append(b); }
+    if (num(v)) { c.append(el("span", "val", fmt(v, suffix ? 1 : 0) + (suffix || ""))); const b = el("div", "bar"); b.style.height = height(v); c.append(b); }
     else c.append(el("div", "bar none"));
     host.append(c);
   });
-  if (num(target)) { const t = el("div", "target"); t.style.bottom = `${(target / max) * 100}%`; t.append(el("span", "", `${L.target} ${fmt(target)}`)); host.append(t); }
+  if (num(target)) { const t = el("div", "target"); t.style.bottom = height(target); host.append(t); }
   days.forEach((d, i) => { const x = el("div"); x.append(el("div", "", d.label || "")); if (under && num(under[i])) x.append(el("div", "p", fmt(under[i]))); labels.append(x); });
 }
 if (show.food !== false && days.some((d) => num(d.kcal))) {
-  $("food").hidden = false; $("h-food").textContent = L.food; $("food-legend").textContent = L.foodLegend;
+  $("food").hidden = false; $("h-food").textContent = L.food; if (num((WEEK.targets || {}).kcal)) $("h-food").append(el("span", "aim", `${L.target} ${fmt(WEEK.targets.kcal)}`)); $("food-legend").textContent = L.foodLegend;
   bars($("kcal"), $("kcal-days"), days.map((d) => d.kcal), (WEEK.targets || {}).kcal, "", days.map((d) => d.protein));
 }
 if (show.training !== false && days.some((d) => (d.sessions || []).length)) {
