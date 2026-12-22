@@ -16,7 +16,7 @@ Heza keeps the log. Claude does the reading, the estimating and the talking. The
 ## What you need
 
 1. A free Heza account from [my.heza.app](https://my.heza.app). No subscription needed.
-2. The Heza connector in your assistant. In Claude, open [Heza in Claude's connector directory](https://claude.ai/plugins/id/plugin_019xmTtuZ6sEpEGG239nX3iH) and press Connect. It works on Claude's free plan. In ChatGPT, Heza is in the plugin directory. In another assistant, add `https://my.heza.app/api/mcp` as a custom connector.
+2. The Heza connector in your assistant. In Claude, open [Heza in Claude's connector directory](https://claude.ai/plugins/id/plugin_019xmTtuZ6sEpEGG239nX3iH) and press Connect. It works on Claude's free plan. In another assistant, add `https://my.heza.app/api/mcp` as a custom connector.
 
 Without the connector the skills still load, and they will tell you how to add it.
 
@@ -38,17 +38,11 @@ claude plugin marketplace add jokassis/heza-skills
 claude plugin install heza-skills@heza
 ```
 
-This adds the four skills and the Heza connector together. Sign in to Heza when Claude Code asks. If Heza is already connected in your Claude account, you can skip that sign-in.
+This adds the four skills and the Heza connector together. You sign in to your own Heza account before the connector can read or save anything.
 
 ### Other assistants
 
-The skills follow the [Agent Skills](https://agentskills.io) format, so tools that read it can use them too:
-
-```sh
-npx skills add jokassis/heza-skills
-```
-
-Add `https://my.heza.app/api/mcp` as a connector in that tool as well.
+The skills follow the [Agent Skills](https://agentskills.io) format: each one is a folder with a `SKILL.md` file, in [skills/](skills). A tool that reads that format can load them from there. Add `https://my.heza.app/api/mcp` as a connector in that tool as well.
 
 ## What data they send
 
