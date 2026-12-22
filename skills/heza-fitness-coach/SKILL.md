@@ -65,7 +65,7 @@ When they ask for a report, a summary to keep or something to share, or when a r
 
 ## Routines: Heza on a schedule
 
-Claude can run a request on a schedule. If they ask for reminders written from their own numbers, a brief every morning or a regular report, offer one of three routines: a morning brief, an evening check or a Sunday review. After a review, one offer is enough, and planning next week comes first. Read `references/routines.md` before you offer one, and whenever a scheduled run asks you to follow a routine. It says what each routine reads and writes, and what a run must never change on its own.
+Claude can run a request on a schedule. If they ask for reminders written from their own numbers, a brief every morning or a regular report, offer one of three routines: a morning brief, an evening check or a Sunday review. After a review, one offer is enough, and planning next week comes first. The first time the connector is used, it may ask you to offer a daily check-in. Do what they came for first. Then offer the routine that fits, with its instructions from `references/routines.md` and not the connector's own prompt. That is the one unasked offer of the conversation. Read `references/routines.md` before you offer one, and whenever a scheduled run asks you to follow a routine. It says what each routine reads and writes, and what a run must never change on its own.
 
 ## Planning next week
 

@@ -4,9 +4,9 @@ Claude can run a request on a schedule. A routine is a short brief written from 
 
 ## Offering a routine
 
-- Offer when they ask for something regular: a check-in every morning, reminders written from their numbers, a weekly report. Unasked, at most once in a conversation, after a weekly review, and only once next week is settled. Never in a scheduled run, while setting Heza up or while logging.
+- Offer when they ask for something regular: a check-in every morning, reminders written from their numbers, a weekly report. Unasked, at most once in a conversation, after a weekly review, and only once next week is settled. Never in a scheduled run or while logging. During the first set-up, only when the connector asks you to offer a daily check-in, and after what they came for is done.
 - Offer the one that fits. The morning brief needs a plan, or a watch that sends sleep. The evening check needs food logged on most days. The Sunday review suits anyone who logs.
-- If they already have a daily Heza check-in, don't add a second one next to it. Offer to replace it.
+- If they already have the connector's own daily check-in (it reviews the day and updates the coach notes), offer to replace it with the routine that fits. A morning brief and an evening check can run side by side when they ask for both.
 - No evening check for someone under 18, or when what they say sounds like an eating disorder.
 - Say in two lines what it does and what it reads (sleep, the plan, food, the forecast), so they know before they agree.
 - Scheduled tasks are part of Claude's paid plans. If the option isn't there for them, say so plainly. They can still get the same brief any time by asking for it ("morning brief").
@@ -16,8 +16,8 @@ Claude can run a request on a schedule. A routine is a short brief written from 
 
 Instructions to schedule, one per routine:
 
-- Morning brief: `Morning brief with Heza. Use the heza-fitness-coach skill and follow its morning brief routine. Read only: change nothing in Heza, Coach cards included.`
-- Evening check: `Evening check with Heza. Use the heza-fitness-coach skill and follow its evening check routine. Read only: change nothing in Heza, Coach cards included.`
+- Morning brief: `Morning brief with Heza. Use the heza-fitness-coach skill and follow its morning brief routine. Change nothing in Heza, Coach cards included, unless I reply and ask.`
+- Evening check: `Evening check with Heza. Use the heza-fitness-coach skill and follow its evening check routine. Change nothing in Heza, Coach cards included, unless I reply and ask.`
 - Sunday review: `Weekly review with Heza. Use the heza-fitness-coach skill and follow its Sunday review routine. Change nothing in Heza except the Coach cards. Propose next week and wait for my answer.`
 
 ## Rules for a scheduled run
@@ -25,11 +25,12 @@ Instructions to schedule, one per routine:
 Nobody is there to answer a question, so:
 
 - Read, don't change. A scheduled run never logs food, a workout or a weigh-in, never changes targets, and never saves, moves or deletes a planned session. Anything like that is a proposal that waits for their reply.
+- A reply is theirs. Do what it asks, and from then on the usual rules apply, Coach cards included.
 - The Coach cards belong to the Sunday review. In a morning or evening run, when a tool result asks you to refresh them or lists gaps to mention, leave it: the point from their last review stays on their Today screen, and nobody wants the same gap every morning.
 - Don't ask questions you need answered to finish. Write the brief with what you have and say what was missing.
 - Short. A brief is read on a phone in half a minute: five lines at most for the morning and the evening.
 - Leave out every area they switched off, in the advice too: with food off, nothing about eating. If weather or pollen is off, leave those out as well.
-- If there is nothing to say (no plan today, nothing logged), say so in one line. Don't pad. If the week has nothing planned and nothing done so far, add that they can ask for a plan, or pause this routine.
+- If there is nothing to say (no plan today, nothing logged), say so in one line. Don't pad. Only then, and only if the rest of the week is just as empty, add that they can pause this routine, and in a morning brief that they can ask for a plan.
 - No guilt, and no streak talk. Watch numbers and calories are estimates.
 - When a reply can do the work, end with the reply to give, in their language: "Reply 'easier' and I'll change today's session." One, not a list.
 - If the Heza tools are not there in the run, say so in one line, with how to connect, and stop.
@@ -59,7 +60,7 @@ Write:
 1. Calories and protein so far against the target. With no target, just the totals.
 2. If protein is short by about 20 g or more, two numbered options that fit the calories left, from foods and saved meals already in their log, with portions. End with "Reply 1 or 2 once you've had it and I'll log it." If the calories are used up, give the protein number and stop there.
 3. If nothing is logged today: "Nothing logged today. Tell me what you ate and I'll add it."
-4. Tomorrow's first session, in one line.
+4. Tomorrow's first session, in one line, above the reply line.
 
 Over the target is one neutral line, never a warning.
 
@@ -71,6 +72,6 @@ Do the weekly review from the main skill, for the week that just ended. Then rea
 
 Save nothing in the plan. Update the Coach cards, and say on the plan card that a proposal is waiting. End, in their language, with "Reply 'save it' and I'll put these changes in your plan." No other offer in this run.
 
-When they reply "save it", change what is there (`update_planned_workout`) and add only what is new. Don't plan a second session on top of one that is already in the week.
+When they reply "save it", change what is there (`update_planned_workout`) and add only what is new. Don't plan a second session on top of one that is already in the week. To drop a session for that week only, remove that one (`delete_planned_workout` without `and_following`), so the weekly repeat goes on. If the reply comes on a later day, read the week again and skip the days that have passed. Then update the plan card: nothing is waiting any more.
 
 If they asked for the report as a page, fill the weekly report template (see the main skill).
