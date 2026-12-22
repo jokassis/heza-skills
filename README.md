@@ -24,12 +24,7 @@ Without the connector the skills still load, and they will tell you how to add i
 
 ### Claude
 
-Add the skill on the web or in the desktop app. It then works on your phone too.
-
-1. In Claude's settings, under [Capabilities](https://claude.ai/settings/capabilities), switch on **Code execution and file creation**. Skills need it, on every plan, the free one included.
-2. Download the skill you want from the [latest release](https://github.com/jokassis/heza-skills/releases/latest). Each skill is one ZIP file.
-3. In Claude, open [your skills](https://claude.ai/customize/skills/yours), choose **Add**, then **Upload skill**, and pick the ZIP.
-4. Turn the skill on.
+Each skill is one ZIP file in the [latest release](https://github.com/jokassis/heza-skills/releases/latest). Download the ones you want. Anthropic's guide shows where to add a skill in Claude: [how to use skills](https://claude.com/docs/skills/how-to).
 
 ### Claude Code
 
