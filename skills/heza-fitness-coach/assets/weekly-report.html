@@ -71,8 +71,14 @@
 /* ---------------------------------------------------------------------------
    Fill in WEEK from the person's Heza data, and translate LABELS into their
    language. Change nothing below the line "RENDERING". Rules:
+   - Replace every value in WEEK: the ones below are an example.
    - Seven days, Monday to Sunday. Use null for anything not logged or unknown.
-     Never write 0 for "not logged".
+     Never write 0 for "not logged". A day still in progress: kcal and
+     protein null.
+   - sessions: the planned ones, except rest days, plus anything done that was
+     not planned. type is "lift", "run" or "other". done is false only for a
+     planned session that did not happen. Use the same count in your review.
+   - weight: the first and last weigh-in of the week. Fewer than two: null.
    - An area they switched off in Heza: set its entry in "show" to false.
    - LABELS.lang is their language code ("fr", "pt-BR"): it writes 2,300 or
      2 300 the way they do.

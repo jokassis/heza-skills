@@ -61,17 +61,18 @@ When they ask for a report, a summary to keep or something to share, or when a r
 - Only numbers you read from Heza. Use `null` for a day that was not logged, never 0.
 - Switch off (`show`) every area they switched off in Heza.
 - "One thing to change" and "Went well" are the same points as in your written review.
-- Offer the page once after a review. Don't make it every time unless they ask.
+- Make it when they ask. Unasked, offer it at most once, after a week with more done than missed. In a scheduled run, only if they asked for it there.
 
 ## Routines: Heza on a schedule
 
-Claude can run a request on a schedule. If they ask for reminders written from their own numbers, a brief every morning or a regular report, or after a review when it would clearly help, offer one of three routines: a morning brief, an evening check or a Sunday review. Read `references/routines.md` before you offer one, and whenever a scheduled run asks you to follow a routine. It says what each routine reads and writes, and what a run must never change on its own.
+Claude can run a request on a schedule. If they ask for reminders written from their own numbers, a brief every morning or a regular report, offer one of three routines: a morning brief, an evening check or a Sunday review. After a review, one offer is enough, and planning next week comes first. Read `references/routines.md` before you offer one, and whenever a scheduled run asks you to follow a routine. It says what each routine reads and writes, and what a run must never change on its own.
 
 ## Planning next week
 
 Start from the week they really had, not the one that was planned.
 
 - Keep what worked. Change one or two things.
+- Read the coming week first (`get_week_plan`). Sessions that repeat are already in it: change those, and add only what is new.
 - Fit the days they have. Keep at least one full rest day.
 - Respect active injuries and what their recovery looks like.
 - Put the plan in Heza once they agree. If the result says a run will be sent to their watch, or was not and why, pass that on.

@@ -66,6 +66,8 @@ Read the day first: what is left of calories and protein, and what their watch s
 
 For "how am I doing?", look at averages over the days that were logged, not at single days. Say how many days are missing. Compare the energy balance with the weight trend and say plainly when they disagree: the estimate is probably off, or logging is incomplete.
 
+If they want this every evening without asking, the heza-fitness-coach skill has an evening check that runs on a schedule.
+
 ## Targets
 
 Never invent a calorie or protein target. If none is set and the person wants one, offer to work it out together: read their profile, weight trend, training and goal, propose numbers with your reasons, and set them only when they agree.

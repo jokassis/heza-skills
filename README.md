@@ -11,7 +11,7 @@ Heza keeps the log. Claude does the reading, the estimating and the talking. The
 | `heza-calorie-tracker` | "Lunch was a chicken wrap and an apple juice" | Each food is logged with calories and macros, and you get what's left for the day |
 | `heza-workout-tracker` | "Squat 80 kg: 8, 8, 7. What's next?" | Your sets are logged as you go, and Heza suggests your next weight from your own history |
 | `heza-running-coach` | "Half marathon in April, I can run three days a week" | A week of runs built from what you have really been running, with the forecast for the days ahead |
-| `heza-fitness-coach` | "Review my week" | Food, lifting, runs, sleep and weight read together, one thing to change, and next week planned |
+| `heza-fitness-coach` | "Review my week", "Send me a brief every morning" | Food, lifting, runs, sleep and weight read together, one thing to change, and next week planned. As a page if you like, or on a schedule (scheduled tasks need a paid Claude plan) |
 
 ## What you need
 
@@ -41,7 +41,7 @@ The skills follow the [Agent Skills](https://agentskills.io) format: each one is
 
 ## What data they send
 
-The skills are plain text instructions. They contain no code and send nothing anywhere.
+The skills are plain text instructions, plus one page template for the weekly report. The template draws the page on your own screen. Nothing in the skills sends anything anywhere.
 
 The Heza connector is what reads and writes data: your own Heza account, after you sign in and allow it. Your assistant sees only your account. How Heza handles your data is on [heza.app/privacy](https://heza.app/privacy).
 

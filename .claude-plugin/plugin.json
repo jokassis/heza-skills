@@ -1,7 +1,7 @@
 {
   "name": "heza-skills",
   "displayName": "Heza Fitness Coach: Calories, Workouts & Running",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Four skills that teach Claude to track your calories, log your lifting, coach your running and review your week, using your free Heza account.",
   "author": { "name": "Heza", "url": "https://heza.app" },
   "homepage": "https://heza.app/claude-fitness-tracker",
