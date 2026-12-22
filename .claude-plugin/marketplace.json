@@ -1,0 +1,12 @@
+{
+  "name": "heza",
+  "description": "Skills for tracking food, lifting and running with Heza",
+  "owner": { "name": "Heza", "url": "https://heza.app" },
+  "plugins": [
+    {
+      "name": "heza-skills",
+      "source": "./",
+      "description": "Track calories, log lifting, coach running and review your week with your free Heza account."
+    }
+  ]
+}

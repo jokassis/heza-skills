@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "heza": {
+      "type": "http",
+      "url": "https://my.heza.app/api/mcp"
+    }
+  }
+}

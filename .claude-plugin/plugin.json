@@ -1,0 +1,11 @@
+{
+  "name": "heza-skills",
+  "displayName": "Heza Skills: Calories, Workouts & Running",
+  "version": "1.0.0",
+  "description": "Four skills that teach Claude to track your calories, log your lifting, coach your running and review your week, using your free Heza account.",
+  "author": { "name": "Heza", "url": "https://heza.app" },
+  "homepage": "https://heza.app/claude-fitness-tracker",
+  "repository": "https://github.com/jokassis/heza-skills",
+  "license": "MIT",
+  "keywords": ["calorie tracker", "macros", "nutrition", "workout tracker", "strength training", "running coach", "fitness", "health"]
+}
