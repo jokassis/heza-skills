@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My week in Heza</title>
+<style>
+  :root { --bg:#07070a; --surface:#111116; --surface-2:#17171d; --line:#26262f; --text:#f1f1f4; --text-2:#a7a7b2; --muted:#7d7d8a; --accent:#c6ef6b; --accent-ink:#11140a; --run:#5fcfe3; --sleep:#9b8cff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:28px 18px 40px; }
+  h1 { font-size:26px; letter-spacing:-0.03em; margin:0; }
+  h2 { font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--text-2); margin:0 0 14px; }
+  .sub { color:var(--text-2); margin:4px 0 22px; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:10px; }
+  .tile, .card { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:16px 18px; }
+  .card { margin-top:10px; }
+  .tile b { display:block; font-size:24px; letter-spacing:-0.02em; font-variant-numeric:tabular-nums; }
+  .tile span { color:var(--text-2); font-size:13px; }
+  .tile small { display:block; color:var(--muted); font-size:12px; margin-top:2px; }
+  .chart { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; align-items:end; height:150px; position:relative; }
+  .col { display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%; gap:4px; min-width:0; }
+  .bar { width:100%; max-width:44px; border-radius:8px 8px 3px 3px; background:var(--accent); min-height:3px; }
+  .bar.none { background:var(--surface-2); border:1px dashed var(--line); height:3px; }
+  .val { font-size:11px; color:var(--text-2); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .target { position:absolute; left:0; right:0; border-top:1px dashed var(--muted); }
+  .target span { position:absolute; right:0; top:-17px; font-size:11px; color:var(--muted); background:var(--surface); padding-left:6px; }
+  .days { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; margin-top:8px; text-align:center; color:var(--muted); font-size:12px; }
+  .days .p { color:var(--text-2); font-variant-numeric:tabular-nums; }
+  .week { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+  .day { background:var(--surface-2); border-radius:14px; padding:10px 6px; text-align:center; min-height:74px; }
+  .day .d { color:var(--muted); font-size:12px; margin-bottom:6px; }
+  .pill { display:block; font-size:11px; line-height:1.25; border-radius:8px; padding:3px 4px; margin-top:4px; overflow:hidden; text-overflow:ellipsis; }
+  .pill.lift { background:var(--accent); color:var(--accent-ink); }
+  .pill.run { background:var(--run); color:#06181c; }
+  .pill.other { background:#3a3a46; color:var(--text); }
+  .pill.missed { background:transparent; color:var(--muted); border:1px dashed var(--line); text-decoration:line-through; }
+  .rest { color:var(--muted); font-size:11px; }
+  .sleep .bar { background:var(--sleep); }
+  .legend { color:var(--muted); font-size:12px; margin-top:12px; }
+  ul { margin:0; padding-left:18px; } li + li { margin-top:6px; }
+  .one { border-color:var(--accent); }
+  .one p, .card p { margin:0; }
+  footer { color:var(--muted); font-size:12px; margin-top:22px; text-align:center; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p class="sub" id="dates"></p>
+  <div class="tiles" id="tiles"></div>
+  <section class="card" id="food" hidden><h2 id="h-food"></h2><div class="chart" id="kcal"></div><div class="days" id="kcal-days"></div><p class="legend" id="food-legend"></p></section>
+  <section class="card" id="training" hidden><h2 id="h-training"></h2><div class="week" id="sessions"></div></section>
+  <section class="card sleep" id="sleep" hidden><h2 id="h-sleep"></h2><div class="chart" id="sleep-chart" style="height:110px"></div><div class="days" id="sleep-days"></div></section>
+  <section class="card" id="well" hidden><h2 id="h-well"></h2><ul id="well-list"></ul></section>
+  <section class="card one" id="change" hidden><h2 id="h-change"></h2><p id="change-text"></p></section>
+  <section class="card" id="missing" hidden><h2 id="h-missing"></h2><p id="missing-text"></p></section>
+  <footer id="foot"></footer>
+</main>
+<script>
+/* ---------------------------------------------------------------------------
+   Fill in WEEK from the person's Heza data, and translate LABELS into their
+   language. Change nothing below the line "RENDERING". Rules:
+   - Seven days, Monday to Sunday. Use null for anything not logged or unknown.
+     Never write 0 for "not logged".
+   - An area they switched off in Heza: set its entry in "show" to false.
+   - Weights and distances in their units. Text in their language, plain text
+     only (no HTML).
+   --------------------------------------------------------------------------- */
+const WEEK = {
+  name: "Alex",
+  from: "14 Dec", to: "20 Dec 2026",
+  show: { food: true, training: true, sleep: true, weight: true },
+  targets: { kcal: 2300, protein: 140 },
+  weight: { start: 78.4, end: 78.1, unit: "kg" },
+  days: [
+    { label: "Mon", kcal: 2210, protein: 128, sleepHours: 7.4, sessions: [{ type: "lift", name: "Lower body", done: true }] },
+    { label: "Tue", kcal: 2380, protein: 141, sleepHours: 6.1, sessions: [{ type: "run", name: "Easy 6 km", done: true }] },
+    { label: "Wed", kcal: null, protein: null, sleepHours: 5.8, sessions: [] },
+    { label: "Thu", kcal: 2050, protein: 96, sleepHours: 7.0, sessions: [{ type: "run", name: "Intervals", done: false }] },
+    { label: "Fri", kcal: 2290, protein: 135, sleepHours: 7.6, sessions: [{ type: "lift", name: "Upper body", done: true }] },
+    { label: "Sat", kcal: 2640, protein: 118, sleepHours: 8.1, sessions: [] },
+    { label: "Sun", kcal: 2190, protein: 122, sleepHours: 7.3, sessions: [{ type: "run", name: "Long 14 km", done: true }] }
+  ],
+  wentWell: ["Squat moved from 80 to 85 kg with reps to spare.", "Four of five sessions done."],
+  change: "Add a protein-heavy breakfast on gym days. That alone closes most of the gap.",
+  missing: "Wednesday has no food logged."
+};
+const LABELS = {
+  title: "My week", sessions: "sessions done", of: "of", kcal: "kcal a day", protein: "g protein a day",
+  daysLogged: "days logged", weight: "weight", target: "target", food: "Food", training: "Training", sleep: "Sleep",
+  wentWell: "Went well", change: "One thing to change", missing: "Missing", rest: "rest", hours: "h",
+  foodLegend: "Bars: calories. Numbers under the days: protein in grams.",
+  estimates: "Calories and watch numbers are estimates.", madeWith: "From my Heza log, written by my AI."
+};
+/* ------------------------------ RENDERING -------------------------------- */
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const num = (v) => typeof v === "number" && isFinite(v);
+const avg = (a) => a.length ? a.reduce((s, v) => s + v, 0) / a.length : null;
+const fmt = (v, d = 0) => v.toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d });
+const show = WEEK.show || {}, days = WEEK.days || [], L = LABELS;
+
+$("title").textContent = WEEK.name ? `${L.title}, ${WEEK.name}` : L.title;
+$("dates").textContent = [WEEK.from, WEEK.to].filter(Boolean).join(" \u2192 ");
+document.title = `${L.title} \u00b7 Heza`;
+
+const tile = (big, label, small) => { const t = el("div", "tile"); t.append(el("b", "", big), el("span", "", label)); if (small) t.append(el("small", "", small)); $("tiles").append(t); };
+if (show.training !== false) {
+  const all = days.flatMap((d) => d.sessions || []);
+  if (all.length) tile(`${all.filter((s) => s.done).length} ${L.of} ${all.length}`, L.sessions);
+}
+if (show.food !== false) {
+  const k = days.map((d) => d.kcal).filter(num), p = days.map((d) => d.protein).filter(num), t = WEEK.targets || {};
+  if (k.length) tile(fmt(avg(k)), L.kcal, [num(t.kcal) ? `${L.target} ${fmt(t.kcal)}` : null, `${k.length} ${L.daysLogged}`].filter(Boolean).join(" \u00b7 "));
+  if (p.length) tile(fmt(avg(p)), L.protein, num(t.protein) ? `${L.target} ${fmt(t.protein)}` : null);
+}
+if (show.weight !== false && WEEK.weight && num(WEEK.weight.start) && num(WEEK.weight.end)) {
+  const w = WEEK.weight, diff = w.end - w.start, u = w.unit || "";
+  tile(`${fmt(w.end, 1)} ${u}`, L.weight, `${diff > 0 ? "+" : diff < 0 ? "\u2212" : "\u00b1"}${fmt(Math.abs(diff), 1)} ${u}`);
+}
+
+function bars(host, labels, values, target, suffix, under) {
+  const logged = values.filter(num);
+  const max = Math.max(...logged, num(target) ? target : 0) * 1.12 || 1;
+  values.forEach((v) => {
+    const c = el("div", "col");
+    if (num(v)) { c.append(el("span", "val", fmt(v, suffix ? 1 : 0) + (suffix || ""))); const b = el("div", "bar"); b.style.height = `${Math.max(2, (v / max) * 100)}%`; c.append(b); }
+    else c.append(el("div", "bar none"));
+    host.append(c);
+  });
+  if (num(target)) { const t = el("div", "target"); t.style.bottom = `${(target / max) * 100}%`; t.append(el("span", "", `${L.target} ${fmt(target)}`)); host.append(t); }
+  days.forEach((d, i) => { const x = el("div"); x.append(el("div", "", d.label || "")); if (under && num(under[i])) x.append(el("div", "p", fmt(under[i]))); labels.append(x); });
+}
+if (show.food !== false && days.some((d) => num(d.kcal))) {
+  $("food").hidden = false; $("h-food").textContent = L.food; $("food-legend").textContent = L.foodLegend;
+  bars($("kcal"), $("kcal-days"), days.map((d) => d.kcal), (WEEK.targets || {}).kcal, "", days.map((d) => d.protein));
+}
+if (show.training !== false && days.some((d) => (d.sessions || []).length)) {
+  $("training").hidden = false; $("h-training").textContent = L.training;
+  days.forEach((d) => {
+    const box = el("div", "day"); box.append(el("div", "d", d.label || ""));
+    const s = d.sessions || [];
+    if (!s.length) box.append(el("span", "rest", L.rest));
+    s.forEach((x) => box.append(el("span", `pill ${x.done === false ? "missed" : ["lift", "run"].includes(x.type) ? x.type : "other"}`, x.name || x.type || "")));
+    $("sessions").append(box);
+  });
+}
+if (show.sleep !== false && days.some((d) => num(d.sleepHours))) {
+  $("sleep").hidden = false; $("h-sleep").textContent = L.sleep;
+  bars($("sleep-chart"), $("sleep-days"), days.map((d) => d.sleepHours), null, ` ${L.hours}`);
+}
+if ((WEEK.wentWell || []).length) { $("well").hidden = false; $("h-well").textContent = L.wentWell; WEEK.wentWell.forEach((t) => $("well-list").append(el("li", "", t))); }
+if (WEEK.change) { $("change").hidden = false; $("h-change").textContent = L.change; $("change-text").textContent = WEEK.change; }
+if (WEEK.missing) { $("missing").hidden = false; $("h-missing").textContent = L.missing; $("missing-text").textContent = WEEK.missing; }
+$("foot").textContent = `${L.estimates} ${L.madeWith}`;
+</script>
+</body>
+</html>

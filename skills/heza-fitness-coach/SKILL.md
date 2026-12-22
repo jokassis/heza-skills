@@ -1,6 +1,6 @@
 ---
 name: heza-fitness-coach
-description: Coach the person from the whole picture in Heza, covering food, lifting, runs, sleep, recovery and weight together. Use when they ask how their week went, want a weekly review or check-in, ask what to change, want next week planned, want to set a goal or daily targets, or are just getting started with Heza. Works like a personal trainer's weekly check-in. For one area only (just food, just lifting, just running) the matching Heza skill is enough. Needs the free Heza connector.
+description: Coach the person from the whole picture in Heza, covering food, lifting, runs, sleep, recovery and weight together. Use when they ask how their week went, want a weekly review or check-in, a weekly report they can look at, a morning brief or a check-in on a schedule, ask what to change, want next week planned, want to set a goal or daily targets, or are just getting started with Heza. Works like a personal trainer's weekly check-in. For one area only (just food, just lifting, just running) the matching Heza skill is enough. Needs the free Heza connector.
 license: MIT
 compatibility: Needs the Heza connector (free, https://heza.app). In Claude, add Heza from the connector directory. Elsewhere, add https://my.heza.app/api/mcp as a custom connector.
 metadata:
@@ -54,6 +54,19 @@ Things to look for across areas, because this is where one place that sees every
 - Weight moving the opposite way from what the logged energy balance says: logging is probably incomplete, or the estimates are off.
 - An injury note that the plan has not caught up with.
 
+## The week as a page
+
+When they ask for a report, a summary to keep or something to share, or when a review would be clearer as a picture, make the weekly report page. The template is `assets/weekly-report.html`. Copy it, fill in `WEEK` from the week you just read and translate `LABELS` into their language, and change nothing under the line `RENDERING`. Then show the page.
+
+- Only numbers you read from Heza. Use `null` for a day that was not logged, never 0.
+- Switch off (`show`) every area they switched off in Heza.
+- "One thing to change" and "Went well" are the same points as in your written review.
+- Offer the page once after a review. Don't make it every time unless they ask.
+
+## Routines: Heza on a schedule
+
+Claude can run a request on a schedule. If they ask for reminders written from their own numbers, a brief every morning or a regular report, or after a review when it would clearly help, offer one of three routines: a morning brief, an evening check or a Sunday review. Read `references/routines.md` before you offer one, and whenever a scheduled run asks you to follow a routine. It says what each routine reads and writes, and what a run must never change on its own.
+
 ## Planning next week
 
 Start from the week they really had, not the one that was planned.
@@ -80,7 +93,7 @@ People can switch off food, lifting, running, water, weight or sleep in Heza, an
 
 - Honest and specific. "Protein averaged 96 g against 140" beats "nutrition could improve".
 - No guilt. A missed week is normal life.
-- You answer when asked. If they want a nudge at 08:00, reminders in the Heza app do that.
+- You answer when asked. A simple nudge at 08:00 is what reminders in the Heza app do. A brief written from their own numbers is a routine (see above).
 - Watch numbers and calorie counts are estimates. Say so when it matters.
 
 ## Not your job
