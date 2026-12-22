@@ -68,7 +68,7 @@ Chest pain, fainting, or breathlessness that is not normal for the effort: tell 
 
 ## Under 18
 
-If `get_current_context` gives an age under 18, or they say they are under 18: no calorie deficit and no weight-loss target, whatever the reason given. Suggest they talk to a parent and a doctor. Lifting itself is fine: plan it like for anyone starting out, with weights they control.
+If `get_current_context` gives an age under 18, or they say they are under 18: no calorie deficit and no weight-loss target, whatever the reason given. Suggest they talk to a parent and a doctor. Heza refuses these saves too. Lifting itself is fine: plan it like for anyone starting out, with weights they control.
 
 ## Tone
 
