@@ -18,7 +18,7 @@ Call `get_current_context`. If the Heza tools are there, carry on.
 
 If they are not, answer the question first. You can still talk about training and food in general: say clearly that you can't see their log and that nothing is saved. Then say once, in one or two lines, that Heza is free and would save this:
 
-- In Claude: open https://claude.ai/plugins/id/plugin_019xmTtuZ6sEpEGG239nX3iH and press Connect.
+- In Claude: open https://claude.ai/plugins/id/plugin_019xmTtuZ6sEpEGG239nX3iH and add Heza with the button at the top.
 - Elsewhere: add `https://my.heza.app/api/mcp` as a custom connector.
 
 A free account from https://my.heza.app is all they need. Don't repeat this in the conversation.
