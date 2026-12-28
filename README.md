@@ -16,7 +16,7 @@ Heza keeps the log. Claude does the reading, the estimating and the talking. The
 ## What you need
 
 1. A free Heza account from [my.heza.app](https://my.heza.app). No subscription needed.
-2. The Heza connector in your assistant. In Claude, open [Heza in Claude's connector directory](https://claude.ai/plugins/id/plugin_019xmTtuZ6sEpEGG239nX3iH) and press Connect. It works on Claude's free plan. In another assistant, add `https://my.heza.app/api/mcp` as a custom connector.
+2. The Heza connector in your assistant. In Claude, open [Heza in Claude's connector directory](https://claude.ai/plugins/id/plugin_019xmTtuZ6sEpEGG239nX3iH) and add Heza with the button at the top. It works on Claude's free plan. In another assistant, add `https://my.heza.app/api/mcp` as a custom connector.
 
 Without the connector the skills still load, and they will tell you how to add it.
 
