@@ -53,7 +53,7 @@ The Heza connector is what reads and writes data: your own Heza account, after y
 
 ## Questions and ideas
 
-Write to us at team@heza.app, or open an issue here. We read every message.
+Write to us at team@heza.app, or open an issue here.
 
 We're a small team, building Heza with Claude's help.
 
