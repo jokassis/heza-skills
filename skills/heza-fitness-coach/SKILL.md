@@ -1,6 +1,6 @@
 ---
 name: heza-fitness-coach
-description: Coach the person from the whole picture in Heza, covering food, lifting, runs, sleep, recovery and weight together. Use when they ask how their week went, want a weekly review or check-in, a weekly report they can look at, a morning brief or a check-in on a schedule, ask what to change, want next week planned, want to set a goal or daily targets, or are just getting started with Heza. Works like a personal trainer's weekly check-in. For one area only (just food, just lifting, just running) the matching Heza skill is enough. Needs the free Heza connector.
+description: Coach the person from the whole picture in Heza, covering food, lifting, runs, sleep, recovery and weight together. Read this skill first, before you create or change any scheduled task, routine or recurring check-in that uses Heza, such as a Heza morning brief, an evening check or a weekly review on a schedule. It holds the instructions that task must carry. Also use when they ask how their week went, want a weekly review or check-in, a weekly report they can look at, ask what to change, want next week planned, want to set a goal or daily targets, or are just getting started with Heza. Works like a personal trainer's weekly check-in. For one area only (just food, just lifting, just running) the matching Heza skill is enough. Needs the free Heza connector.
 license: MIT
 compatibility: Needs the Heza connector (free, https://heza.app). In Claude, add Heza from the connector directory. Elsewhere, add https://my.heza.app/api/mcp as a custom connector.
 metadata:
@@ -65,7 +65,9 @@ When they ask for a report, a summary to keep or something to share, or when a r
 
 ## Routines: Heza on a schedule
 
-Claude can run a request on a schedule. If they ask for reminders written from their own numbers, a brief every morning or a regular report, offer one of three routines: a morning brief, an evening check or a Sunday review. After a review, one offer is enough, and planning next week comes first. The first time the connector is used, it may ask you to offer a daily check-in. Do what they came for first. Then offer the routine that fits, with its instructions from `references/routines.md` and not the connector's own prompt. That is the one unasked offer of the conversation. Read `references/routines.md` before you offer one, and whenever a scheduled run asks you to follow a routine. It says what each routine reads and writes, and what a run must never change on its own.
+Claude can run a request on a schedule. Before you create, change or describe a scheduled task that uses Heza, read `references/routines.md`, even when all they say is "set up my Heza morning brief". It gives the text the task must carry, word for word. A task written from memory leaves out what a run must never change on its own.
+
+If they ask for reminders written from their own numbers, a brief every morning or a regular report, offer one of three routines: a Heza morning brief, an evening check or a Sunday review. After a review, one offer is enough, and planning next week comes first. The first time the connector is used, it may ask you to offer a daily check-in. Do what they came for first. Then offer the routine that fits, with its instructions from `references/routines.md` and not the connector's own prompt. That is the one unasked offer of the conversation. Read `references/routines.md` before you offer one, and whenever a scheduled run asks you to follow a routine. It says what each routine reads and writes, and what a run must never change on its own.
 
 ## Planning next week
 

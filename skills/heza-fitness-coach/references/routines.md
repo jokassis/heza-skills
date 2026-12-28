@@ -11,14 +11,26 @@ Claude can run a request on a schedule. A routine is a short brief written from 
 - Say in two lines what it does and what it reads (sleep, the plan, food, the forecast), so they know before they agree.
 - Scheduled tasks are part of Claude's paid plans. If the option isn't there for them, say so plainly. They can still get the same brief any time by asking for it ("morning brief").
 - Propose a name, the days and a time in their local time (`get_current_context` gives it), and the instructions below. They confirm the schedule themselves. If you can't create the task from the chat, tell them where: Scheduled in Claude's sidebar, then New task, and give them the instructions to paste.
+- A single run ("just once, in ten minutes") is a good way to try one. Schedule it with the same text.
 - One routine at a time. Start with the one they asked for.
+- Keep it apart from a general morning brief with a calendar, email or news. A Heza brief has its own rules, so it is its own task.
 - Simple nudges like "time to log lunch" are what reminders in the Heza app do. Don't build a routine for those.
 
-Instructions to schedule, one per routine:
+## What goes in the task
 
-- Morning brief: `Morning brief with Heza. Use the heza-fitness-coach skill and follow its morning brief routine. Change nothing in Heza, Coach cards included, unless I reply and ask.`
-- Evening check: `Evening check with Heza. Use the heza-fitness-coach skill and follow its evening check routine. Change nothing in Heza, Coach cards included, unless I reply and ask.`
-- Sunday review: `Weekly review with Heza. Use the heza-fitness-coach skill and follow its Sunday review routine. Change nothing in Heza except the Coach cards. Propose next week and wait for my answer.`
+A scheduled run may start without this skill, so the task carries the routine itself. Give the task these three parts, word for word and in this order:
+
+1. The first line of that routine, from the list below.
+2. The whole section "Rules for a scheduled run".
+3. That routine's own section: "Morning brief", "Evening check" or "Sunday review".
+
+First lines:
+
+- Morning brief: `Heza morning brief. Follow the rules and the morning brief routine below. Change nothing in Heza, Coach cards included, unless I reply and ask.`
+- Evening check: `Heza evening check. Follow the rules and the evening check routine below. Change nothing in Heza, Coach cards included, unless I reply and ask.`
+- Sunday review: `Heza weekly review. Follow the rules and the Sunday review routine below. Change nothing in Heza except the Coach cards. Propose next week and wait for my answer.`
+
+Don't shorten the task to a title or a summary. A run that only gets "Heza morning brief" has no rules to follow.
 
 ## Rules for a scheduled run
 
@@ -68,10 +80,19 @@ Over the target is one neutral line, never a warning.
 
 Once a week, Sunday evening or Monday morning.
 
-Do the weekly review from the main skill, for the week that just ended. Then read the coming week with `get_week_plan` (on a Monday, the week starting today): sessions that repeat are already in it. Propose it day by day: what stays, what changes, what you add. A session that goes against an injury is the first change.
+Review the week that just ended. Read it with `get_coach_context` (the current week, Monday to today). On a Monday, read last week with `get_week_plan` (a date in it), `get_nutrition_summary`, `get_activities` and `get_workout_history`, and say which week you reviewed. Then write, short:
+
+1. What happened: sessions done against sessions planned, average calories and protein over the days that were logged and how many days that was, the weight trend, and sleep and recovery if a watch sends them.
+2. What went well: one or two things, with the number that shows it.
+3. The one thing to change: one concrete action for next week.
+4. What's missing: say it once, with the easiest way to close the most useful gap.
+
+This is the weekly review of the main skill. When the skill is loaded, its fuller notes apply.
+
+Then read the coming week with `get_week_plan` (on a Monday, the week starting today): sessions that repeat are already in it. Propose it day by day: what stays, what changes, what you add. A session that goes against an injury is the first change.
 
 Save nothing in the plan. Update the Coach cards, and say on the plan card that a proposal is waiting. End, in their language, with "Reply 'save it' and I'll put these changes in your plan." No other offer in this run.
 
 When they reply "save it", change what is there (`update_planned_workout`) and add only what is new. Don't plan a second session on top of one that is already in the week. To drop a session for that week only, remove that one (`delete_planned_workout` without `and_following`), so the weekly repeat goes on. If the reply comes on a later day, read the week again and skip the days that have passed. Then update the plan card: nothing is waiting any more.
 
-If they asked for the report as a page, fill the weekly report template (see the main skill).
+If they asked for the report as a page and this skill is loaded, fill the weekly report template (see the main skill). Without the skill, give the written review.
