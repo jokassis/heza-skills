@@ -1,6 +1,6 @@
 ---
 name: heza-calorie-tracker
-description: Track calories, macros, water and weigh-ins in Heza from what the person types, says or photographs, and keep the day's totals against their targets. Use when they say what they ate or drank, send a food photo, a nutrition label or a barcode, ask how many calories or how much protein something has, give a weigh-in, want a daily target, or ask how their eating is going today or this week. Not for recipes or cooking questions with no tracking. Needs the free Heza connector.
+description: Track calories, macros, water and weigh-ins in Heza from what the person types, says or photographs, and keep the day's totals against their targets. Use whenever they say what they ate, drank or plan to eat, such as a lunch, a snack or tonight's dinner, even in a few words. Also when they send a food photo, a nutrition label or a barcode, ask how many calories or how much protein something has, give a weigh-in, want a daily target, or ask how their eating is going today or this week. Not for recipes or cooking questions with no tracking. Needs the free Heza connector.
 license: MIT
 compatibility: Needs the Heza connector (free, https://heza.app). In Claude, add Heza from the connector directory. Elsewhere, add https://my.heza.app/api/mcp as a custom connector.
 metadata:
@@ -62,7 +62,16 @@ If something was logged wrong, change or delete that entry. A second entry on to
 
 Read the day first: what is left of calories and protein, and what their watch says they burned if one is connected. Suggest two or three options that fit, built from foods that already show up in their log when you can. Give portions.
 
-### 8. The week
+### 8. A meal they plan to eat
+
+Food can go in ahead: for later today, or up to seven days from now. Heza keeps it as planned and counts it from its mealtime, so the day's total stays what they really ate.
+
+- Do it when they ask ("put pasta in for tonight", "plan tomorrow's lunch"). If they leave the choice to you, propose first and save once they agree.
+- Use `log_food` or `log_saved_meal` with the day and the meal. For later today, always give a time too, theirs or a usual one for that meal: without a time, today's food counts as eaten now.
+- Say it is planned, and where the day would land with it. Don't call it eaten.
+- When they had something else, change or delete the planned entry. A second one on top counts twice.
+
+### 9. The week
 
 For "how am I doing?", look at averages over the days that were logged, not at single days. Say how many days are missing. Compare the energy balance with the weight trend and say plainly when they disagree: the estimate is probably off, or logging is incomplete.
 
