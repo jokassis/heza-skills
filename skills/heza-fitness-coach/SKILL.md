@@ -1,6 +1,6 @@
 ---
 name: heza-fitness-coach
-description: Coach the person from the whole picture in Heza, covering food, lifting, runs, sleep, recovery and weight together. Read this skill first, before you create or change any scheduled task, routine or recurring check-in that uses Heza, such as a Heza morning brief, an evening check or a weekly review on a schedule. It holds the instructions that task must carry. Also use when they ask how their week went, want a weekly review or check-in, a weekly report they can look at, ask what to change, want next week planned, want to set a goal or daily targets, or are just getting started with Heza. Works like a personal trainer's weekly check-in. For one area only (just food, just lifting, just running) the matching Heza skill is enough. Needs the free Heza connector.
+description: Coach the person from the whole picture in Heza, covering food, lifting, runs, sleep, recovery and weight together. Read this skill first, before you create or change any scheduled task, routine or recurring check-in that uses Heza, such as a Heza morning brief, an evening check or a weekly review on a schedule. It holds the instructions that task must carry. Read it first too whenever they want a Heza weekly report, or their week as a page or with charts: it says what the page shows and how it looks. Also use when they ask how their week went, want a weekly review or check-in, ask what to change, want next week planned, want to set a goal or daily targets, or are just getting started with Heza. Works like a personal trainer's weekly check-in. For one area only (just food, just lifting, just running) the matching Heza skill is enough. Needs the free Heza connector.
 license: MIT
 compatibility: Needs the Heza connector (free, https://heza.app). In Claude, add Heza from the connector directory. Elsewhere, add https://my.heza.app/api/mcp as a custom connector.
 metadata:
@@ -56,11 +56,27 @@ Things to look for across areas, because this is where one place that sees every
 
 ## The week as a page
 
-When they ask for a report, a summary to keep or something to share, or when a review would be clearer as a picture, make the weekly report page. The template is `assets/weekly-report.html`. Copy it, fill in `WEEK` from the week you just read and translate `LABELS` into their language, and change nothing under the line `RENDERING`. Then show the page.
+When they ask for a report, a summary to keep or something to share, or when a review would be clearer as a picture, make the weekly report page and show it. It is one HTML page that stands on its own: no outside fonts, pictures, scripts or links, and nothing sent anywhere.
 
-- Only numbers you read from Heza. Use `null` for a day that was not logged, never 0.
-- Switch off (`show`) every area they switched off in Heza.
+What is on it, in this order. Leave out any area they switched off in Heza, and any area with nothing logged:
+
+1. **Title.** "My week" with their name, and the first and last day under it.
+2. **Tiles.** Sessions done out of planned. Average calories a day, with the target and how many days were logged. Average protein a day, with the target. Weight now and the change over the week, only with two weigh-ins or more.
+3. **Food.** Seven bars, Monday to Sunday, with the calories on top of each bar, a dashed line at the target, and the day's protein in grams under it. One line says what the bars and the numbers are.
+4. **Training.** Seven days side by side, each session as a small label. A planned session that did not happen has a dashed outline and its name struck through. A day with none says "rest".
+5. **Sleep.** Seven bars with the hours.
+6. **Went well.** One or two points.
+7. **One thing to change.** In a box with a lime outline, so the eye lands there.
+8. **Missing.** What was not logged, in one line.
+9. **Last line.** "Calories and watch numbers are estimates. From my Heza log, written by my AI."
+
+How it looks: near-black background (#07070a), dark cards (#111116) with round corners and a thin border (#26262f), light text (#f1f1f4), the system font, big numbers in the tiles. Lime (#c6ef6b) for food and lifting, light blue (#5fcfe3) for runs, violet (#9b8cff) for sleep. At most 720 px wide. It has to read well on a phone. There, the training days become one line each, and that is the only part that changes shape: the food and sleep charts keep their seven bars side by side, standing on one floor, just narrower. Nothing scrolls sideways.
+
+- Only numbers you read from Heza. A day that was not logged is an empty dashed mark, never a 0. A day still in progress is left out of the averages.
+- Draw every bar to scale, food and sleep each on their own scale. For each chart, take the highest number in it, the target included. A bar's height is its value divided by that number, times 120 px. The target is one single line across all seven days, at its own height by the same sum, measured from the same floor as the bars. It runs behind the numbers, and each number has the card's colour behind it, so the line never crosses one out. Write each height as a fixed number of pixels, and make sure the layout can't squeeze it: the bars, the numbers on top and the target line share one box that is 150 px high, and the day names and protein go in a separate row under that box.
+- Check before you show it: a day over the target rises above the line, a day under it stays below, and two different values never have the same height.
 - "One thing to change" and "Went well" are the same points as in your written review.
+- Every word on the page in the language they wrote to you in, titles, day names and the last line included. Their units, and their way of writing numbers. No long dashes in the text.
 - Make it when they ask. Unasked, offer it at most once, after a week with more done than missed. In a scheduled run, only if they asked for it there.
 
 ## Routines: Heza on a schedule

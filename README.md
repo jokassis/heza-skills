@@ -41,7 +41,7 @@ The skills follow the [Agent Skills](https://agentskills.io) format: each one is
 
 ## What data they send
 
-The skills are plain text instructions, plus one page template for the weekly report. The template draws the page on your own screen. Nothing in the skills sends anything anywhere.
+The skills are plain text instructions. Nothing in the skills sends anything anywhere.
 
 The Heza connector is what reads and writes data: your own Heza account, after you sign in and allow it. Your assistant sees only your account. How Heza handles your data is on [heza.app/privacy](https://heza.app/privacy).
 

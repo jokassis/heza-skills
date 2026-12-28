@@ -95,4 +95,4 @@ Save nothing in the plan. Update the Coach cards, and say on the plan card that 
 
 When they reply "save it", change what is there (`update_planned_workout`) and add only what is new. Don't plan a second session on top of one that is already in the week. To drop a session for that week only, remove that one (`delete_planned_workout` without `and_following`), so the weekly repeat goes on. If the reply comes on a later day, read the week again and skip the days that have passed. Then update the plan card: nothing is waiting any more.
 
-If they asked for the report as a page and this skill is loaded, fill the weekly report template (see the main skill). Without the skill, give the written review.
+If they asked for the report as a page and this skill is loaded, make the weekly report page (see the main skill). Without the skill, give the written review.
