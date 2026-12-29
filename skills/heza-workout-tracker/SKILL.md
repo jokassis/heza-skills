@@ -2,10 +2,9 @@
 name: heza-workout-tracker
 description: Log gym workouts in Heza set by set and coach the next one, with reps, weights, effort, routines, the next weight to try, personal records and muscle recovery. Use when the person mentions lifting, a gym session, sets and reps, a strength exercise, a gym routine or a training split, asks what weight to use today, or wants a lifting plan. Needs the free Heza connector.
 license: MIT
-compatibility: Needs the Heza connector (free, https://heza.app). In Claude, add Heza from the connector directory. Elsewhere, add https://my.heza.app/api/mcp as a custom connector.
+compatibility: Needs the Heza connector, which comes with this plugin, and a free Heza account.
 metadata:
   author: Heza
-  homepage: https://heza.app
 ---
 
 # Workout tracking with Heza
@@ -18,10 +17,9 @@ Call `get_current_context`. If the Heza tools are there, carry on.
 
 If they are not, answer the question first. You can still write a session or talk through a lift: say clearly that nothing is saved. Then say once, in one or two lines, that Heza is free and would save this:
 
-- In Claude: open https://claude.ai/plugins/id/plugin_019xmTtuZ6sEpEGG239nX3iH and add Heza with the button at the top.
-- Elsewhere: add `https://my.heza.app/api/mcp` as a custom connector.
+- The Heza connector comes with these skills. They connect it in Claude and sign in with a free Heza account.
 
-A free account from https://my.heza.app is all they need. Don't repeat this in the conversation.
+That is all they need. Don't repeat this in the conversation.
 
 The Heza connector comes with its own instructions for calling its tools. Follow them. When they and this skill disagree about how a tool works, the connector is right. This skill adds the coaching method on top.
 

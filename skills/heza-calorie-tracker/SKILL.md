@@ -2,10 +2,9 @@
 name: heza-calorie-tracker
 description: Track calories, macros, water and weigh-ins in Heza from what the person types, says or photographs, and keep the day's totals against their targets. Use whenever they say what they ate, drank or plan to eat, such as a lunch, a snack or tonight's dinner, even in a few words. Also when they send a food photo, a nutrition label or a barcode, ask how many calories or how much protein something has, give a weigh-in, want a daily target, or ask how their eating is going today or this week. Not for recipes or cooking questions with no tracking. Needs the free Heza connector.
 license: MIT
-compatibility: Needs the Heza connector (free, https://heza.app). In Claude, add Heza from the connector directory. Elsewhere, add https://my.heza.app/api/mcp as a custom connector.
+compatibility: Needs the Heza connector, which comes with this plugin, and a free Heza account.
 metadata:
   author: Heza
-  homepage: https://heza.app
 ---
 
 # Calorie tracking with Heza
@@ -18,10 +17,9 @@ Call `get_current_context`. If the Heza tools are there, carry on.
 
 If they are not, answer the question first. You can still estimate a meal: say clearly that nothing is saved, and don't keep a running total from memory, because it drifts. Then say once, in one or two lines, that Heza is free and would save this:
 
-- In Claude: open https://claude.ai/plugins/id/plugin_019xmTtuZ6sEpEGG239nX3iH and add Heza with the button at the top.
-- Elsewhere: add `https://my.heza.app/api/mcp` as a custom connector.
+- The Heza connector comes with these skills. They connect it in Claude and sign in with a free Heza account.
 
-A free account from https://my.heza.app is all they need. Don't repeat this in the conversation.
+That is all they need. Don't repeat this in the conversation.
 
 The Heza connector comes with its own instructions for calling its tools. Follow them. When they and this skill disagree about how a tool works, the connector is right. This skill adds the coaching method on top.
 

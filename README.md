@@ -15,29 +15,9 @@ Heza keeps the log. Claude does the reading, the estimating and the talking. The
 
 ## What you need
 
-1. A free Heza account from [my.heza.app](https://my.heza.app). No subscription needed.
-2. The Heza connector in your assistant. In Claude, open [Heza in Claude's connector directory](https://claude.ai/plugins/id/plugin_019xmTtuZ6sEpEGG239nX3iH) and add Heza with the button at the top. It works on Claude's free plan. In another assistant, add `https://my.heza.app/api/mcp` as a custom connector.
+A free Heza account from [my.heza.app](https://my.heza.app). No subscription needed.
 
-Without the connector the skills still load, and they will tell you how to add it.
-
-## Install
-
-### Claude
-
-Each skill is one ZIP file in the [latest release](https://github.com/jokassis/heza-skills/releases/latest). Download the ones you want. Anthropic's guide shows where to add a skill in Claude: [how to use skills](https://claude.com/docs/skills/how-to).
-
-### Claude Code
-
-```sh
-claude plugin marketplace add jokassis/heza-skills
-claude plugin install heza-skills@heza
-```
-
-This adds the four skills and the Heza connector together. You sign in to your own Heza account before the connector can read or save anything.
-
-### Other assistants
-
-The skills follow the [Agent Skills](https://agentskills.io) format: each one is a folder with a `SKILL.md` file, in [skills/](skills). A tool that reads that format can load them from there. Add `https://my.heza.app/api/mcp` as a connector in that tool as well.
+The Heza connector comes with the skills. Connect it in Claude and sign in to your own Heza account. Until you do, the skills can still answer questions, and they will tell you that nothing is saved.
 
 ## What data they send
 
@@ -61,4 +41,4 @@ Train hard. Let your AI overthink it.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT.
